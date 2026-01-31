@@ -1,0 +1,187 @@
+    /* 重置样式 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            background-color: #000;
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* 星球大战开场动画 */
+        .star-wars-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            overflow: hidden;
+            z-index: 1000;
+            background: #000;
+        }
+
+        .star-wars-content {
+            position: absolute;
+            width: 800px;
+            height: 100%;
+            transform: perspective(300px) rotateX(20deg);
+            transform-origin: 50% 100%;
+        }
+
+        .crawl-text {
+            position: absolute;
+            top: 100%;
+            width: 100%;
+            text-align: center;
+            color: #FFE81F;
+            font-size: 36px;
+            line-height: 1.5;
+            animation: crawl 40s linear forwards;
+        }
+
+        .crawl-text p {
+            margin-bottom: 40px;
+        }
+
+        @keyframes crawl {
+            0% {
+                top: 100%;
+            }
+            100% {
+                top: -300%;
+            }
+        }
+
+        /* 点击继续提示 */
+        .click-continue {
+            position: fixed;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #FFE81F;
+            font-size: 20px;
+            opacity: 0;
+            transition: opacity 1s;
+            z-index: 1001;
+            cursor: pointer;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 10px 20px;
+            border-radius: 5px;
+            pointer-events: none;
+        }
+
+        .click-continue.show {
+            opacity: 0.8;
+            pointer-events: auto;
+            animation: blink 2s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 0.8; }
+            50% { opacity: 0.2; }
+        }
+
+        /* 模态框 */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: #111;
+            padding: 40px;
+            border-radius: 10px;
+            text-align: center;
+            border: 3px solid #FFE81F;
+            min-width: 400px;
+        }
+
+        .modal-title {
+            color: #FFE81F;
+            font-size: 48px;
+            margin-bottom: 30px;
+            text-shadow: 0 0 10px #FFE81F;
+        }
+
+        .modal-title1 {
+            color: #FFE81F;
+            font-size: 28px;
+            margin-bottom: 25px;
+            text-shadow: 0 0 10px #FFE81F;
+        }
+
+        .modal-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .modal-button {
+            background: #222;
+            color: #FFE81F;
+            border: 2px solid #FFE81F;
+            padding: 15px 30px;
+            font-size: 24px;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+
+        .modal-button:hover {
+            background: #FFE81F;
+            color: #000;
+            transform: scale(1.05);
+        }
+
+        /* 游戏容器 */
+        .game-container {
+            display: none;
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(to bottom, #87CEEB 50%, #1E90FF 100%);
+        }
+
+        .game-wrapper {
+            position: relative;
+        }
+
+        #gameCanvas {
+            background: linear-gradient(to bottom, #87CEEB 50%, #1E90FF 100%);
+            display: block;
+            border: 2px solid #333;
+        }
+
+        #controls {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            color: white;
+            font-size: 12px;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 5px 10px;
+            border-radius: 5px;
+            pointer-events: none;
+            user-select: none;
+        }
+        
